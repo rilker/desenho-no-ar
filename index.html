@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Desenho no Ar por Câmera</title>
+<link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Desenhe <span class="gold">no ar</span> com o dedo</h1>
+  <p class="intro">Ligue a câmera, faça <b>pinça</b> 🤏 ou <b>aponte o dedo</b> ☝️ e desenhe no ar.
+  <b>Mão aberta</b> ✋ levanta a caneta. A imagem fica só no seu aparelho.</p>
+
+  <div class="controls">
+    <button class="btn-main" id="btnCamera" type="button">📷 Ligar câmera</button>
+    <button class="btn-ghost" id="btnStop" type="button" hidden>Desligar câmera</button>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Quadro de desenho. Sem câmera, desenhe aqui dentro com o dedo ou o mouse.">
+    <video id="video" playsinline muted autoplay hidden></video>
+    <canvas id="draw"></canvas>
+    <canvas id="fx"></canvas>
+    <div class="hand-pill" id="handPill" hidden>Procurando sua mão…</div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="stage-empty" id="stageEmpty">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Lápis dourado desenhando uma linha colorida no ar">
+        <path d="M18 128 C 45 96, 62 138, 88 112 S 128 84, 142 96" fill="none"
+              stroke="#2aa7b5" stroke-width="7" stroke-linecap="round"/>
+        <path d="M18 140 C 48 112, 70 148, 98 124" fill="none"
+              stroke="#f2762e" stroke-width="6" stroke-linecap="round"/>
+        <g transform="rotate(38 108 58)">
+          <rect x="96" y="14" width="24" height="66" rx="5" fill="#ffb03a" stroke="#f2762e" stroke-width="4"/>
+          <path d="M96 80 L108 108 L120 80 Z" fill="#ffe9bd" stroke="#f2762e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M103 95 L108 108 L113 95 Z" fill="#2a1503"/>
+          <rect x="96" y="14" width="24" height="12" rx="5" fill="#fd79a8"/>
+        </g>
+        <circle cx="34" cy="38" r="4" fill="#ffe9bd"/>
+        <circle cx="132" cy="34" r="5" fill="#9fe3ea"/>
+        <path d="M62 22 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 Z" fill="#fff3d6"/>
+      </svg>
+      <p class="big">Seu quadro no ar está pronto</p>
+      <p class="small">Toque no botão laranja logo acima para ligar a câmera e desenhar com o dedo.<br>
+      Sem câmera? Desenhe aqui dentro com o dedo ou o mouse.</p>
+    </div>
+  </div>
+
+  <p class="state-line" id="stateLine" aria-live="polite">✏️ Caneta pronta — cor Laranja</p>
+  <p class="status" id="status" aria-live="polite">A imagem da câmera fica só no seu aparelho — nada é gravado nem enviado. Sem câmera, desenhe no quadro com o dedo ou o mouse.</p>
+
+  <section class="tools" aria-label="Ferramentas de desenho">
+    <h2>🎨 Cores</h2>
+    <div class="palette" id="palette"></div>
+
+    <h2>🖌️ Grossura do traço</h2>
+    <div class="sizes" id="sizes"></div>
+
+    <div class="actions">
+      <button class="act-btn" id="btnEraser" type="button" aria-pressed="false">🧽 Borracha</button>
+      <button class="act-btn" id="btnUndo" type="button" disabled>↩️ Desfazer</button>
+      <button class="act-btn" id="btnClear" type="button" disabled>🗑️ Limpar</button>
+      <button class="act-btn save" id="btnSave" type="button">💾 Salvar desenho</button>
+    </div>
+  </section>
+
+  <h2 class="guide-title">✋ Gestos para desenhar</h2>
+  <p class="guide-sub">Mostre a mão inteira para a câmera, com boa luz, a uns 40 cm de distância.</p>
+  <div class="guide">
+    <div class="card">
+      <span class="gesture">🤏 ☝️</span>
+      <span class="name">Desenhar</span>
+      <span class="how">Junte o polegar com o indicador (pinça) ou aponte só o indicador. A ponta do dedo vira a caneta.</span>
+    </div>
+    <div class="card">
+      <span class="gesture">✋</span>
+      <span class="name">Levantar a caneta</span>
+      <span class="how">Abra a mão inteira para pausar o desenho e mover a mão sem riscar.</span>
+    </div>
+    <div class="card">
+      <span class="gesture">✊</span>
+      <span class="name">Apagar tudo</span>
+      <span class="how">Feche o punho e segure por 1 segundo. O círculo mostra a contagem antes de limpar.</span>
+    </div>
+    <div class="card">
+      <span class="gesture">👆</span>
+      <span class="name">Sem câmera</span>
+      <span class="how">Desenhe direto no quadro com o dedo ou o mouse. Todas as cores e ferramentas funcionam.</span>
+    </div>
+  </div>
+
+  <footer>
+    <b>Como funciona:</b> o reconhecimento da mão roda no navegador (MediaPipe Hands), direto no seu aparelho.
+    A imagem da câmera <b>nunca sai do aparelho</b> e nada fica gravado. Ao salvar, baixa só o desenho
+    (sem a foto da câmera) como imagem PNG.
+  </footer>
+</div>
+
+<!-- Ordem importa: cada arquivo usa o que os anteriores definiram -->
+<script src="js/config.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/desenho.js"></script>
+<script src="js/ferramentas.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/gestos.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/ponteiro.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
