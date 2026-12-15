@@ -5,6 +5,8 @@ Desenhe no ar com o dedo usando a câmera. O reconhecimento da mão roda no nave
 **Gestos:** 🤏 pinça ou ☝️ apontar = desenhar · ✋ mão aberta = levantar a caneta · ✊ punho segurado 1 s = apagar tudo.
 Sem câmera, dá para desenhar com o dedo ou o mouse.
 
+**Usar online:** https://rilker.github.io/desenho-no-ar/
+
 ## Como usar
 Abra o `index.html` no navegador (Chrome/Edge). Na primeira vez precisa de internet para baixar o MediaPipe.
 
